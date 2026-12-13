@@ -27,9 +27,7 @@
 <section><div class="wrap aiGrid"><div><div class="kicker">THE NEXT STEP</div><h2>Move From Manual Monitoring to Smarter Factory Operations.</h2><p class="lead">Once production issues are recorded consistently, AI-enabled workflows can help your team spot patterns, send reminders and improve operational visibility.</p><ul class="aiList"><li>Daily production report summaries</li><li>Downtime and unresolved-action notifications</li><li>Raw material shortage alerts</li><li>Purchase order follow-up reminders</li><li>Planned-versus-actual production dashboards</li></ul><a href="#get-checklist" class="btn">DISCUSS AI AUTOMATION →</a></div><div class="dash"><div class="dashHead"><span>FACTORY OPERATIONS OVERVIEW</span><span class="live">● DEMO VIEW</span></div><div class="metrics"><div><small>Production visibility</small><strong>Daily</strong></div><div><small>Open action items</small><strong>03</strong></div><div><small>Material status</small><strong>Tracked</strong></div><div><small>Shift reporting</small><strong>Ready</strong></div></div><div style="font-size:10px;color:#b9cadd;margin-bottom:8px">Illustrative output trend</div><div class="bars"><i style="height:40%"></i><i style="height:58%"></i><i style="height:49%"></i><i style="height:76%"></i><i style="height:63%"></i><i style="height:89%"></i><i style="height:72%"></i></div><p style="font-size:10px;color:#98acc2;margin:11px 0 0">Illustrative interface only — not live factory data.</p></div></div></section>
 <section class="formSection" id="get-checklist"><div class="wrap formGrid"><div><div class="eyebrow"><i class="dot"></i> YOUR FREE RESOURCE</div><h2>Get Your Production Delay Prevention Checklist.</h2><p class="lead">Enter your business details and receive access to the printable 15-point checklist. No payment required.</p><div class="points">✓ Practical checks your team can use<br>✓ Identify risks before they disrupt the schedule<br>✓ Assign an owner and due date to each issue</div></div>
 <div class="formbox"><h3>Send Me the Free Checklist</h3><p>Tell us where to send your manufacturing resource.</p>
-<form name="manufacturing-checklist-leads" method="POST" action="thank-you.html" data-netlify="true" netlify-honeypot="bot-field">
-<input type="hidden" name="form-name" value="manufacturing-checklist-leads">
-<p hidden><label>Do not fill this out: <input name="bot-field"></label></p>
+<form id="leadForm">
 <div class="fields">
 <div class="field"><label for="name">FULL NAME *</label><input id="name" name="name" required autocomplete="name" placeholder="Your name"></div>
 <div class="field"><label for="company">COMPANY NAME *</label><input id="company" name="company" required placeholder="Company / factory"></div>
@@ -37,8 +35,28 @@
 <div class="field"><label for="phone">MOBILE / WHATSAPP *</label><input id="phone" name="phone" type="tel" required autocomplete="tel" placeholder="+91"></div>
 <div class="field"><label for="role">YOUR DESIGNATION *</label><select id="role" name="role" required><option value="">Select designation</option><option>Owner / Founder</option><option>Managing Director / CEO</option><option>Plant Head</option><option>Production Manager</option><option>Operations Manager</option><option>Other</option></select></div>
 <div class="field"><label for="industry">INDUSTRY *</label><select id="industry" name="industry" required><option value="">Select industry</option><option>Engineering & Fabrication</option><option>Iron & Steel</option><option>Plastic Manufacturing</option><option>Food Processing</option><option>Textile & Garments</option><option>Packaging</option><option>Automotive Components</option><option>Chemicals</option><option>Electrical & Electronics</option><option>Other Manufacturing</option></select></div>
-</div><label class="consent"><input type="checkbox" name="consent" value="yes" required><span>I agree to receive the requested checklist and relevant business communication. I can opt out of marketing messages later.</span></label><button class="btn" type="submit">GET MY FREE CHECKLIST →</button><div class="formnote">Your details are used to provide the requested resource and respond to your enquiry.</div></form></div></div></section>
+</div><label class="consent"><input type="checkbox" name="consent" value="yes" required><span>I agree to receive the requested checklist and relevant business communication. I can opt out of marketing messages later.</span></label><button class="btn" type="submit">CONTINUE ON WHATSAPP & GET PDF →</button><div class="formnote">WhatsApp will open with your details pre-filled. Press Send to submit your request, then download the checklist.</div></form></div></div></section>
 <section class="final"><div class="wrap"><div class="kicker">SUBHADIP DIGITAL SOLUTIONS</div><h2>Ready to Make Your Factory Operations Smarter?</h2><p class="lead">Explore practical AI automation for production visibility, reporting and repetitive operational follow-ups.</p><a class="btn" href="#get-checklist">START WITH THE FREE CHECKLIST →</a></div></section>
 </main><footer class="footer"><div class="wrap footrow"><div><strong>SUBHADIP DIGITAL SOLUTIONS</strong><br>Less Manual Work. Smarter Operations. Faster Business Growth.</div><div>Manufacturing AI Automation · Production Delay Prevention</div><div>© <span id="year"></span> Subhadip Digital Solutions</div></div></footer>
-<script>document.getElementById('year').textContent=new Date().getFullYear()</script>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('leadForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!this.reportValidity()) return;
+  const f=new FormData(this);
+  const message=[
+    'Hello Subhadip, I would like to receive the free Production Delay Prevention Checklist.',
+    'Name: '+f.get('name'),
+    'Company: '+f.get('company'),
+    'Business email: '+f.get('email'),
+    'Mobile / WhatsApp: '+f.get('phone'),
+    'Designation: '+f.get('role'),
+    'Industry: '+f.get('industry'),
+    'Consent: '+(f.get('consent')?'Yes':'No')
+  ].join('\n');
+  const wa='https://wa.me/918585004555?text='+encodeURIComponent(message);
+  window.open(wa,'_blank','noopener,noreferrer');
+  window.location.href='thank-you.html';
+});
+</script>
 </body></html>
