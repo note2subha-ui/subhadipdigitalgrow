@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#14213d">
+  <title>Subhadip Digital Solutions | Business Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">SD</div>
+      <div><strong>Subhadip Digital</strong><small>BUSINESS CONTROL</small></div>
+      <button class="icon-btn mobile-close" id="closeSidebar" aria-label="Close menu">×</button>
+    </div>
+    <div class="workspace-label">WORKSPACE</div>
+    <nav id="mainNav">
+      <button class="nav-item active" data-page="dashboard"><span>▦</span> Executive Dashboard</button>
+      <button class="nav-item" data-page="sales"><span>↗</span> Sales & CRM</button>
+      <button class="nav-item" data-page="marketing"><span>◎</span> Marketing</button>
+      <button class="nav-item" data-page="operations"><span>▤</span> Operations & Projects</button>
+      <button class="nav-item" data-page="finance"><span>₹</span> Finance</button>
+      <button class="nav-item" data-page="manpower"><span>♙</span> Manpower</button>
+      <button class="nav-item" data-page="productivity"><span>◷</span> Productivity</button>
+      <button class="nav-item" data-page="growth"><span>⌁</span> Business Growth</button>
+      <button class="nav-item" data-page="reports"><span>▧</span> Reports</button>
+      <button class="nav-item" data-page="settings"><span>⚙</span> Settings</button>
+    </nav>
+    <div class="sidebar-foot"><div class="online-dot"></div><span>Local workspace active</span></div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="top-left"><button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu">☰</button><div><div class="eyebrow">BUSINESS OVERVIEW</div><h1 id="pageTitle">Executive Dashboard</h1></div></div>
+      <div class="top-actions">
+        <label class="search-wrap"><span>⌕</span><input id="globalSearch" placeholder="Search records..." aria-label="Search records"></label>
+        <select id="dateRange" class="date-select" aria-label="Date range"><option value="all">All time</option><option value="today">Today</option><option value="week">This week</option><option value="month" selected>This month</option><option value="quarter">This quarter</option><option value="year">This year</option></select>
+        <button class="icon-btn notification" id="notificationBtn" title="Notifications">♧<i></i></button><div class="avatar">SG</div>
+      </div>
+    </header>
+    <section class="content"><div id="pageContent"></div><footer>© <span id="yearNow"></span> Subhadip Digital Solutions <span>•</span> Private local workspace <span class="demo-pill" id="demoFlag">DEMO DATA</span></footer></section>
+  </main>
+</div>
+<div class="modal-backdrop" id="modalBackdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div><div class="eyebrow">RECORD DETAILS</div><h2 id="modalTitle">Add record</h2></div><button class="icon-btn" id="modalClose" aria-label="Close">×</button></div><form id="recordForm"><div class="form-grid" id="formFields"></div><div class="modal-actions"><button type="button" class="btn btn-light" id="cancelModal">Cancel</button><button type="submit" class="btn btn-primary">Save record</button></div></form></section></div>
+<div class="toast" id="toast"></div><script src="script.js"></script>
+</body></html>
